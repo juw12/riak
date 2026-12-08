@@ -214,7 +214,11 @@ function openSettings() {
   }
   body.append(el("h3", { text: t("settings.aboutTitle") }));
   body.append(el("p", { class: "muted", text: t("settings.about") }));
-  body.append(el("p", { class: "explain" }, ["Riak " + VERSION + " · ", el("a", { href: "https://github.com/juw12/riak", target: "_blank", rel: "noopener", text: "GitHub" })]));
+  body.append(el("p", { class: "explain" }, ["Riak " + VERSION + " · ", el("a", { href: "https://github.com/juw12/riak", target: "_blank", rel: "noopener", text: "GitHub" }),
+    " · Support the maker: ",
+    el("a", { href: "https://trakteer.id/juw12", target: "_blank", rel: "noopener", text: "Trakteer" }),
+    " / ",
+    el("a", { href: "https://github.com/sponsors/juw12", target: "_blank", rel: "noopener", text: "GitHub Sponsors" })]));
   body.append(el("div", { class: "row", style: { marginTop: "12px" } }, [button(t("settings.reset"), { kind: "danger", onclick: () => confirmSheet(t("settings.resetConfirm"), () => {
     core.resetSave();
     sheet.close();
